@@ -27,3 +27,22 @@
 .wy-nav-content {
   max-width: 1100px;
 }
+
+/* Collapsible sidebar sections (javascripts/nav-collapse.js): each caption is a toggle, with an
+   arrow that points right when its section is folded and down when it is open. */
+.wy-menu-vertical p.caption.nav-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+.wy-menu-vertical p.caption.nav-toggle:hover .caption-text {
+  color: #fcfcfc;
+}
+.wy-menu-vertical p.caption.nav-toggle .caption-text::before {
+  content: "\25B8";
+  display: inline-block;
+  width: 1em;
+  transition: transform 0.15s;
+}
+.wy-menu-vertical p.caption.nav-toggle.nav-open .caption-text::before {
+  transform: rotate(90deg);
+}
