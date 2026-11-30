@@ -35,8 +35,17 @@ application's `Settings`, and on the [Settings](settings.md) page.
 1. Change the version in `pyproject.toml` (`0.3.0`), and move the changelog's **Unreleased**
    entries under the new release ([CHANGELOG.md](../CHANGELOG.md)).
 2. Commit, tag (`v0.3.0`) and push both. The tag publishes the release's documentation site.
-3. In each application, pin the new tag (its `requirements.txt` and lock file), and change its links
-   to this site to the new release (`/sitelabs-graph-security/0.3/`).
+3. In each application, pin the new tag in `requirements.txt`, and change its links to this site to
+   the new release (`/sitelabs-graph-security/0.3/`).
+4. Re-lock each application narrowly: move only this package, so nothing else changes with it.
+   * **sitelabs-graph-database** (conda-lock): `scripts/lock-deps.sh --update sitelabs-graph-security`.
+     The diff of `conda-lock.yml` should be this package's entries (one per platform) and the input
+     hash, nothing else. Don't run a plain `scripts/lock-deps.sh`: it re-solves every package.
+   * **partitioned-graph** (`docker/requirements.lock.txt`): change the `sitelabs-graph-security`
+     line by hand, to the new tag's commit (`git rev-parse v0.3.0^{commit}`), with the tag as its
+     comment. `docker/lock.sh` keeps that line as it finds it and re-pins every other package, so
+     don't run it for this.
+5. Run each application's tests, and commit its pin, its lock and its links together.
 
 ## The documentation site
 
