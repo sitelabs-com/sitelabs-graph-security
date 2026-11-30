@@ -137,8 +137,17 @@ application's <code>Settings</code>, and on the <a href="../settings/">Settings<
 <li>Change the version in <code>pyproject.toml</code> (<code>0.3.0</code>), and move the changelog's <strong>Unreleased</strong>
    entries under the new release (<a href="https://github.com/sitelabs-com/sitelabs-graph-security/blob/main/CHANGELOG.md">CHANGELOG.md</a>).</li>
 <li>Commit, tag (<code>v0.3.0</code>) and push both. The tag publishes the release's documentation site.</li>
-<li>In each application, pin the new tag (its <code>requirements.txt</code> and lock file), and change its links
-   to this site to the new release (<code>/sitelabs-graph-security/0.3/</code>).</li>
+<li>In each application, pin the new tag in <code>requirements.txt</code>, and change its links to this site to
+   the new release (<code>/sitelabs-graph-security/0.3/</code>).</li>
+<li>Re-lock each application narrowly: move only this package, so nothing else changes with it.</li>
+<li><strong>sitelabs-graph-database</strong> (conda-lock): <code>scripts/lock-deps.sh --update sitelabs-graph-security</code>.
+     The diff of <code>conda-lock.yml</code> should be this package's entries (one per platform) and the input
+     hash, nothing else. Don't run a plain <code>scripts/lock-deps.sh</code>: it re-solves every package.</li>
+<li><strong>partitioned-graph</strong> (<code>docker/requirements.lock.txt</code>): change the <code>sitelabs-graph-security</code>
+     line by hand, to the new tag's commit (<code>git rev-parse v0.3.0^{commit}</code>), with the tag as its
+     comment. <code>docker/lock.sh</code> keeps that line as it finds it and re-pins every other package, so
+     don't run it for this.</li>
+<li>Run each application's tests, and commit its pin, its lock and its links together.</li>
 </ol>
 <h2 id="the-documentation-site">The documentation site</h2>
 <p><code>docs/</code> is published at https://sitelabs-com.github.io/sitelabs-graph-security/, one site per
