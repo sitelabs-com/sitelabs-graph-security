@@ -24,6 +24,8 @@ theme:
   titles_only: false # Show page subheadings (H2, H3) inside the sidebar
 extra_css:
   - stylesheets/extra.css
+extra_javascript:
+  - javascripts/nav-collapse.js # folds the sidebar's sections, all but the current one
 hooks:
   - mkdocs_hooks.py # leaves each page's own menu block out of the site
 plugins:
